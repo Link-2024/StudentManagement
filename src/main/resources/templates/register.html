@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>注册 - 学生信息管理系统</title>
+    <!-- 引入Bulma CSS框架 -->
+    <link href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" rel="stylesheet">
+    <style>
+        /* 注册页面样式 */
+        .register-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f2f5;
+        }
+
+        .register-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .register-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #363636;
+        }
+    </style>
+</head>
+<body>
+<div class="register-container">
+    <div class="register-box">
+        <h1 class="title register-title">学生信息管理系统</h1>
+        <h2 class="subtitle has-text-centered">用户注册</h2>
+
+        <!-- 显示错误消息 -->
+        <div class="notification is-danger" th:if="${error}">
+            <span th:text="${error}"></span>
+        </div>
+
+        <!-- 注册表单 -->
+        <form method="post" th:action="@{/register}">
+            <div class="field">
+                <label class="label">用户名 <span class="has-text-danger">*</span></label>
+                <div class="control">
+                    <input class="input" name="username" placeholder="请输入用户名"
+                           required
+                           th:value="${user?.username}" type="text">
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">密码 <span class="has-text-danger">*</span></label>
+                <div class="control">
+                    <input class="input" name="password" placeholder="请输入密码"
+                           required type="password">
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">真实姓名</label>
+                <div class="control">
+                    <input class="input" name="realName" placeholder="请输入真实姓名"
+                           th:value="${user?.realName}"
+                           type="text">
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">邮箱</label>
+                <div class="control">
+                    <input class="input" name="email" placeholder="请输入邮箱"
+                           th:value="${user?.email}"
+                           type="email">
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="control">
+                    <button class="button is-primary is-fullwidth" type="submit">
+                        注册
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- 登录链接 -->
+        <div class="has-text-centered mt-4">
+            <span>已有账号？</span>
+            <a th:href="@{/login}">立即登录</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

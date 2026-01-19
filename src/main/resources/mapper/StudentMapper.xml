@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 学生Mapper XML配置 -->
+<mapper namespace="com.studentmanagement.mapper.StudentMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="StudentResultMap" type="Student">
+        <id property="id" column="id"/>
+        <result property="studentNo" column="student_no"/>
+        <result property="name" column="name"/>
+        <result property="gender" column="gender"/>
+        <result property="age" column="age"/>
+        <result property="className" column="class_name"/>
+        <result property="major" column="major"/>
+        <result property="phone" column="phone"/>
+        <result property="email" column="email"/>
+        <result property="address" column="address"/>
+        <result property="enrollmentDate" column="enrollment_date"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <!-- 多条件查询学生列表 -->
+    <select id="findByCondition" resultMap="StudentResultMap">
+        SELECT id, student_no, name, gender, age, class_name, major,
+        phone, email, address, enrollment_date, create_time, update_time
+        FROM t_student
+        <where>
+            <!-- 学号模糊查询 -->
+            <if test="studentNo != null and studentNo != ''">
+                AND student_no LIKE CONCAT('%', #{studentNo}, '%')
+            </if>
+            <!-- 姓名模糊查询 -->
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <!-- 班级精确查询 -->
+            <if test="className != null and className != ''">
+                AND class_name = #{className}
+            </if>
+            <!-- 专业精确查询 -->
+            <if test="major != null and major != ''">
+                AND major = #{major}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据ID查询学生 -->
+    <select id="findById" resultMap="StudentResultMap">
+        SELECT id,
+               student_no,
+               name,
+               gender,
+               age,
+               class_name,
+               major,
+               phone,
+               email,
+               address,
+               enrollment_date,
+               create_time,
+               update_time
+        FROM t_student
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据学号查询学生 -->
+    <select id="findByStudentNo" resultMap="StudentResultMap">
+        SELECT id,
+               student_no,
+               name,
+               gender,
+               age,
+               class_name,
+               major,
+               phone,
+               email,
+               address,
+               enrollment_date,
+               create_time,
+               update_time
+        FROM t_student
+        WHERE student_no = #{studentNo}
+    </select>
+
+    <!-- 插入学生 -->
+    <insert id="insert" parameterType="Student" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_student (student_no, name, gender, age, class_name, major,
+                               phone, email, address, enrollment_date, create_time, update_time)
+        VALUES (#{studentNo}, #{name}, #{gender}, #{age}, #{className}, #{major},
+                #{phone}, #{email}, #{address}, #{enrollmentDate}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新学生信息 -->
+    <update id="update" parameterType="Student">
+        UPDATE t_student
+        SET student_no      = #{studentNo},
+            name            = #{name},
+            gender          = #{gender},
+            age             = #{age},
+            class_name      = #{className},
+            major           = #{major},
+            phone           = #{phone},
+            email           = #{email},
+            address         = #{address},
+            enrollment_date = #{enrollmentDate},
+            update_time     = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID删除学生 -->
+    <delete id="deleteById">
+        DELETE
+        FROM t_student
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询所有班级（去重） -->
+    <select id="findAllClasses" resultType="String">
+        SELECT DISTINCT class_name
+        FROM t_student
+        WHERE class_name IS NOT NULL
+        ORDER BY class_name
+    </select>
+
+    <!-- 查询所有专业（去重） -->
+    <select id="findAllMajors" resultType="String">
+        SELECT DISTINCT major
+        FROM t_student
+        WHERE major IS NOT NULL
+        ORDER BY major
+    </select>
+
+</mapper>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>登录 - 学生信息管理系统</title>
+    <!-- 引入Bulma CSS框架 -->
+    <link href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" rel="stylesheet">
+    <style>
+        /* 登录页面样式 */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f2f5;
+        }
+
+        .login-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #363636;
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <div class="login-box">
+        <h1 class="title login-title">学生信息管理系统</h1>
+        <h2 class="subtitle has-text-centered">用户登录</h2>
+
+        <!-- 显示成功消息 -->
+        <div class="notification is-success" th:if="${success}">
+            <span th:text="${success}"></span>
+        </div>
+
+        <!-- 显示错误消息 -->
+        <div class="notification is-danger" th:if="${error}">
+            <span th:text="${error}"></span>
+        </div>
+
+        <!-- 登录表单 -->
+        <form method="post" th:action="@{/login}">
+            <div class="field">
+                <label class="label">用户名</label>
+                <div class="control">
+                    <input class="input" name="username" placeholder="请输入用户名"
+                           required type="text">
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">密码</label>
+                <div class="control">
+                    <input class="input" name="password" placeholder="请输入密码"
+                           required type="password">
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="control">
+                    <button class="button is-primary is-fullwidth" type="submit">
+                        登录
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- 注册链接 -->
+        <div class="has-text-centered mt-4">
+            <span>还没有账号？</span>
+            <a th:href="@{/register}">立即注册</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

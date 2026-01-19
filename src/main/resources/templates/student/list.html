@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>学生列表 - 学生信息管理系统</title>
+    <!-- 引入Bulma CSS框架 -->
+    <link href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" rel="stylesheet">
+    <style>
+        /* 页面样式 */
+        .main-container {
+            padding: 2rem;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .header {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .pagination-container {
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <!-- 搜索条件区域 -->
+    <div class="search-box">
+        <form method="get" th:action="@{/student/list}">
+            <div class="columns">
+                <!-- 学号 -->
+                <div class="column">
+                    <div class="field">
+                        <label class="label">学号</label>
+                        <div class="control">
+                            <input class="input" name="studentNo" placeholder="请输入学号"
+                                   th:value="${studentNo}" type="text">
+                        </div>
+                    </div>
+                </div>
+                <!-- 姓名 -->
+                <div class="column">
+                    <div class="field">
+                        <label class="label">姓名</label>
+                        <div class="control">
+                            <input class="input" name="name" placeholder="请输入姓名"
+                                   th:value="${name}" type="text">
+                        </div>
+                    </div>
+                </div>
+                <!-- 班级下拉框 -->
+                <div class="column">
+                    <div class="field">
+                        <label class="label">班级</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select name="className">
+                                    <option value="">全部班级</option>
+                                    <option th:each="cls : ${classes}" th:selected="${cls == className}"
+                                            th:text="${cls}" th:value="${cls}"></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 专业下拉框 -->
+                <div class="column">
+                    <div class="field">
+                        <label class="label">专业</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select name="major">
+                                    <option value="">全部专业</option>
+                                    <option th:each="m : ${majors}" th:selected="${m == major}"
+                                            th:text="${m}" th:value="${m}"></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 搜索按钮 -->
+                <div class="column is-narrow">
+                    <div class="field">
+                        <label class="label">&nbsp;</label>
+                        <div class="control">
+                            <button class="button is-primary" type="submit">搜索</button>
+                            <a class="button is-light" th:href="@{/student/list}">重置</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div class="mb-4">
+        <a class="button is-success" th:href="@{/student/add}">添加学生</a>
+        <a class="button" th:href="@{/logout}">退出</a>
+    </div>
+
+    <!-- 学生列表表格 -->
+    <div class="table-container">
+        <table class="table is-fullwidth is-hoverable is-striped">
+            <thead>
+            <tr>
+                <th>序号</th>
+                <th>学号</th>
+                <th>姓名</th>
+                <th>性别</th>
+                <th>年龄</th>
+                <th>班级</th>
+                <th>专业</th>
+                <th>联系电话</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- 遍历学生列表 -->
+            <tr th:each="student, stat : ${pageInfo.list}">
+                <td th:text="${(pageInfo.pageNum - 1) * pageInfo.pageSize + stat.count}"></td>
+                <td th:text="${student.studentNo}"></td>
+                <td th:text="${student.name}"></td>
+                <td th:text="${student.gender == 1 ? '男' : '女'}"></td>
+                <td th:text="${student.age}"></td>
+                <td th:text="${student.className}"></td>
+                <td th:text="${student.major}"></td>
+                <td th:text="${student.phone}"></td>
+                <td>
+                    <a class="button is-small is-info" th:href="@{/student/detail/{id}(id=${student.id})}">详情</a>
+                    <a class="button is-small is-warning" th:href="@{/student/edit/{id}(id=${student.id})}">编辑</a>
+                    <a class="button is-small is-danger" onclick="return confirm('确定要删除该学生吗？')"
+                       th:href="@{/student/delete/{id}(id=${student.id})}">删除</a>
+                </td>
+            </tr>
+            <!-- 无数据提示 -->
+            <tr th:if="${#lists.isEmpty(pageInfo.list)}">
+                <td class="has-text-centered has-text-grey" colspan="9">暂无数据</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <!-- 分页导航 -->
+        <nav class="pagination is-centered pagination-container" th:if="${pageInfo.pages > 1}">
+            <a class="pagination-previous"
+               th:disabled="${!pageInfo.hasPreviousPage}"
+               th:href="@{/student/list(pageNum=${pageInfo.prePage}, studentNo=${studentNo}, name=${name}, className=${className}, major=${major})}">上一页</a>
+            <a class="pagination-next"
+               th:disabled="${!pageInfo.hasNextPage}"
+               th:href="@{/student/list(pageNum=${pageInfo.nextPage}, studentNo=${studentNo}, name=${name}, className=${className}, major=${major})}">下一页</a>
+            <ul class="pagination-list">
+                <!-- 首页 -->
+                <li th:if="${pageInfo.pageNum > 2}">
+                    <a class="pagination-link"
+                       th:href="@{/student/list(pageNum=1, studentNo=${studentNo}, name=${name}, className=${className}, major=${major})}">1</a>
+                </li>
+                <li th:if="${pageInfo.pageNum > 3}"><span class="pagination-ellipsis">&hellip;</span></li>
+
+                <!-- 当前页附近页码 -->
+                <li th:each="i : ${#numbers.sequence(pageInfo.pageNum > 1 ? pageInfo.pageNum - 1 : 1, pageInfo.pageNum < pageInfo.pages ? pageInfo.pageNum + 1 : pageInfo.pages)}">
+                    <a class="pagination-link" th:classappend="${i == pageInfo.pageNum} ? 'is-current' : ''"
+                       th:href="@{/student/list(pageNum=${i}, studentNo=${studentNo}, name=${name}, className=${className}, major=${major})}"
+                       th:text="${i}"></a>
+                </li>
+
+                <!-- 末页 -->
+                <li th:if="${pageInfo.pageNum < pageInfo.pages - 2}"><span class="pagination-ellipsis">&hellip;</span>
+                </li>
+                <li th:if="${pageInfo.pageNum < pageInfo.pages - 1}">
+                    <a class="pagination-link"
+                       th:href="@{/student/list(pageNum=${pageInfo.pages}, studentNo=${studentNo}, name=${name}, className=${className}, major=${major})}"
+                       th:text="${pageInfo.pages}"></a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- 分页信息 -->
+        <div class="has-text-centered mt-3 has-text-grey">
+            共 <span th:text="${pageInfo.total}">0</span> 条记录，
+            第 <span th:text="${pageInfo.pageNum}">1</span> / <span th:text="${pageInfo.pages}">1</span> 页
+        </div>
+    </div>
+</div>
+</body>
+</html>

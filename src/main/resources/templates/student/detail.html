@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>学生详情 - 学生信息管理系统</title>
+    <!-- 引入Bulma CSS框架 -->
+    <link href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" rel="stylesheet">
+    <style>
+        /* 详情页面样式 */
+        .detail-container {
+            padding: 2rem;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .detail-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .title {
+            text-align: center;
+        }
+
+        .detail-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .detail-label {
+            color: #7a7a7a;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+<div class="detail-container">
+    <div class="detail-box">
+        <!-- 标题 -->
+        <h1 class="title">学生详情</h1>
+
+        <!-- 学生信息展示 -->
+        <div class="content">
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">学号</div>
+                <div class="column" th:text="${student.studentNo}"></div>
+            </div>
+
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">姓名</div>
+                <div class="column" th:text="${student.name}"></div>
+            </div>
+
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">性别</div>
+                <div class="column" th:text="${student.gender == 1 ? '男' : '女'}"></div>
+            </div>
+
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">年龄</div>
+                <div class="column" th:text="${student.age}"></div>
+            </div>
+
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">班级</div>
+                <div class="column" th:text="${student.className}"></div>
+            </div>
+
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">专业</div>
+                <div class="column" th:text="${student.major}"></div>
+            </div>
+
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">联系电话</div>
+                <div class="column" th:text="${student.phone}"></div>
+            </div>
+
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">邮箱</div>
+                <div class="column" th:text="${student.email}"></div>
+            </div>
+
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">家庭住址</div>
+                <div class="column" th:text="${student.address}"></div>
+            </div>
+
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">入学日期</div>
+                <div class="column" th:text="${#dates.format(student.enrollmentDate, 'yyyy-MM-dd')}"></div>
+            </div>
+
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">创建时间</div>
+                <div class="column" th:text="${#dates.format(student.createTime, 'yyyy-MM-dd HH:mm:ss')}"></div>
+            </div>
+
+            <div class="columns detail-item">
+                <div class="column is-3 detail-label">更新时间</div>
+                <div class="column" th:text="${#dates.format(student.updateTime, 'yyyy-MM-dd HH:mm:ss')}"></div>
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="field is-grouped mt-5">
+            <div class="control">
+                <a class="button is-warning" th:href="@{/student/edit/{id}(id=${student.id})}">编辑</a>
+            </div>
+            <div class="control">
+                <a class="button is-light" th:href="@{/student/list}">返回列表</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
